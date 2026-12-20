@@ -1,0 +1,76 @@
+# Compose uses the repository root as the build context for backend and risk-service.
+# Never send local environment files or Git metadata to a builder.
+.env
+.env.*
+**/.env
+**/.env.*
+.git
+**/.git
+.hg
+**/.hg
+.svn
+**/.svn
+
+# The images do not need the frontend, local identity provider, or documentation.
+/frontend/
+/keycloak/
+/docs/
+
+# Exclude database dumps and snapshots while keeping source schema, seed, index,
+# and migration SQL files available in the build context.
+**/*-snapshot*.sql
+**/*database-snapshot*.sql
+**/*db-snapshot*.sql
+**/*before-V*.sql
+**/*export*.sql
+**/*backup*.sql
+**/*.sql.gz
+**/*.dump
+**/*.bak
+**/*.mysql
+txnflow-before-V004-20261016-191145.sql
+txnflow-before-V004-20261016-191204.sql
+
+# Python and Java development environments, caches, and build outputs.
+**/.venv/
+**/.venv*/
+**/venv/
+**/venv*/
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/.tox/
+**/node_modules/
+**/target/
+**/build/
+**/dist/
+**/coverage/
+
+# Logs and temporary files.
+**/*.log
+**/*.log.*
+**/*.err
+**/*.trace
+**/*.tmp
+**/*.temp
+**/*.pid
+**/*.swp
+**/*.swo
+**/logs/
+**/log/
+**/tmp/
+**/temp/
+
+# Generated reports are not image inputs except the model-validation report below.
+**/reports/*
+
+# The risk service needs only the trained XGBoost model and its matching report.
+/ml/*
+!/ml/artifacts/
+/ml/artifacts/*
+!/ml/artifacts/xgboost-risk-baseline.json
+!/ml/reports/
+/ml/reports/*
+!/ml/reports/baseline-evaluation.json

@@ -1,0 +1,27 @@
+{
+  "version": "decision-time-features-v1",
+  "all_values_use_current_request_and_prior_account_events_only": true,
+  "features": {
+    "log_amount_inr": "Natural log of 1 + requested INR amount.",
+    "amount_to_history_median": "Requested amount divided by the median amount of up to 30 prior successful transactions; 1 when no prior successful transaction exists.",
+    "amount_robust_zscore": "Robust deviation of log amount from up to 30 prior successful amounts using median absolute deviation; zero when no prior success exists.",
+    "transactions_last_1h": "Count of prior account attempts in the hour before this request.",
+    "transactions_last_24h": "Count of prior account attempts in the 24 hours before this request.",
+    "beneficiary_transactions_last_24h": "Count of prior attempts for this beneficiary in the prior 24 hours.",
+    "distinct_beneficiaries_last_24h": "Number of distinct beneficiaries in prior account attempts over 24 hours.",
+    "failed_attempts_last_24h": "Count of prior failed attempts in the previous 24 hours.",
+    "minutes_since_previous_transaction": "Elapsed minutes since the previous account attempt, capped at seven days; zero when there is no prior event.",
+    "account_age_days": "Account age at this request timestamp.",
+    "hour_sin": "Sine encoding of UTC hour-of-day at the request timestamp.",
+    "hour_cos": "Cosine encoding of UTC hour-of-day at the request timestamp.",
+    "is_night": "Whether UTC request time is before 05:00 or at/after 23:00.",
+    "is_weekend": "Whether the UTC request date falls on Saturday or Sunday.",
+    "beneficiary_is_new": "Whether this beneficiary has not appeared in an earlier account event.",
+    "device_is_new": "Whether this device token has not appeared in an earlier account event."
+  },
+  "excluded_fields": [
+    "fraud_label", "scenario_family", "account_id", "transaction_id", "beneficiary_token",
+    "device_token", "event_outcome", "transaction_time_utc", "account_created_at_utc",
+    "transaction_sequence", "split"
+  ]
+}

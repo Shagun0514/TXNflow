@@ -1,0 +1,7 @@
+# Versions recorded in ml/reports/baseline-evaluation.json and used by risk-service.
+# Keep these aligned: the risk service rejects incompatible XGBoost/scikit-learn reports.
+numpy==2.4.6
+pandas==3.0.3
+scikit-learn==1.9.0
+xgboost==3.4.1
+joblib==1.6.0

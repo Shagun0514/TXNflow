@@ -1,0 +1,15 @@
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.3
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KC_BOOTSTRAP_ADMIN_USERNAME:?Set a disposable local Keycloak admin username}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_BOOTSTRAP_ADMIN_PASSWORD:?Set a disposable local Keycloak admin password}
+      KC_HOSTNAME: http://127.0.0.1:8181
+      KC_HEALTH_ENABLED: "true"
+    ports:
+      - "127.0.0.1:8181:8080"
+    tmpfs:
+      - /opt/keycloak/data:rw,noexec,nosuid,size=1g
+    volumes:
+      - ./realm:/opt/keycloak/data/import:ro

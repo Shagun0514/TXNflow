@@ -1,0 +1,35 @@
+server:
+  port: ${SERVER_PORT:8080}
+  address: ${SERVER_ADDRESS:127.0.0.1}
+  servlet:
+    session:
+      timeout: 30m
+      cookie:
+        http-only: true
+        same-site: lax
+        secure: ${TXNFLOW_SESSION_COOKIE_SECURE:false}
+
+spring:
+  application:
+    name: txnflow-backend
+  datasource:
+    url: jdbc:mysql://${MYSQL_HOST:mysql}:${MYSQL_PORT:3306}/${MYSQL_DATABASE:txnflow}?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true
+    username: ${MYSQL_USER:txnflow_app}
+    password: ${MYSQL_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jackson:
+    time-zone: UTC
+
+txnflow:
+  frontend-url: ${TXNFLOW_FRONTEND_URL:http://127.0.0.1:5173/}
+  identity-provisioning-token: ${TXNFLOW_IDENTITY_PROVISIONING_TOKEN:}
+  oidc:
+    issuer-uri: ${TXNFLOW_OIDC_ISSUER_URI:http://127.0.0.1:8081/realms/txnflow-local}
+    client-id: ${TXNFLOW_OIDC_CLIENT_ID:txnflow-bff}
+    client-secret: ${TXNFLOW_OIDC_CLIENT_SECRET:}
+    redirect-uri: ${TXNFLOW_OIDC_REDIRECT_URI:http://127.0.0.1:5173/login/oauth2/code/keycloak}
+    post-logout-redirect-uri: ${TXNFLOW_OIDC_POST_LOGOUT_REDIRECT_URI:http://127.0.0.1:5173/}
+
+logging:
+  level:
+    root: INFO

@@ -1,0 +1,37 @@
+﻿# Local secrets and generated outputs
+.env
+.env.*
+!.env.example
+**/target/
+**/node_modules/
+**/.venv/
+**/venv/
+ml/.venv*/
+ml/.tmp/
+ml/data/generated/
+ml/artifacts/
+__pycache__/
+*.py[cod]
+
+# Database snapshots contain local account and opening-balance data.
+/txnflow-before-V004-20261016-191145.sql
+/txnflow-before-V004-20261016-191204.sql
+
+# Frontend build output is generated locally.
+/frontend/dist/
+
+# Application logs and temporary outputs.
+*.log
+*.log.*
+*.err
+*.trace
+*.tmp
+*.temp
+*.pid
+*.swp
+*.swo
+**/tmp/
+**/temp/
+
+# Generated model evaluation reports
+ml/reports/

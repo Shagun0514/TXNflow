@@ -1,0 +1,64 @@
+{
+  "realm": "txnflow-local",
+  "enabled": true,
+  "sslRequired": "none",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "roles": {
+    "realm": [
+      { "name": "txnflow-user", "description": "Ordinary TxnFlow customer" },
+      { "name": "txnflow-operator", "description": "Authorized local risk-review and adjustment operator" },
+      { "name": "txnflow-provisioner", "description": "Authorized identity provisioner" }
+    ]
+  },
+  "clientScopes": [
+    {
+      "name": "txnflow-realm-roles-id-token",
+      "description": "Expose TxnFlow realm roles in the signed ID token consumed by the backend",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "false"
+      },
+      "protocolMappers": [
+        {
+          "name": "txnflow-realm-roles-id-token",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "consentRequired": false,
+          "config": {
+            "user.attribute": "foo",
+            "claim.name": "realm_access.roles",
+            "jsonType.label": "String",
+            "multivalued": "true",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "introspection.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "txnflow-bff",
+      "name": "TxnFlow local backend-for-frontend",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "txnflow-local-dev-only-change-before-sharing",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": ["http://127.0.0.1:15173/login/oauth2/code/keycloak"],
+      "webOrigins": ["http://127.0.0.1:15173"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://127.0.0.1:15173/"
+      },
+      "defaultClientScopes": ["txnflow-realm-roles-id-token"]
+    }
+  ]
+}

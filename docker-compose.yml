@@ -1,0 +1,77 @@
+﻿services:
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: txnflow
+      MYSQL_USER: txnflow_app
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in your local environment}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in your local environment}
+    ports:
+      - "127.0.0.1:3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/001-schema.sql:ro
+      - ./database/indexes.sql:/docker-entrypoint-initdb.d/002-indexes.sql:ro
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/003-seed.sql:ro
+      - ./database/migrations/V002__opening_balance_snapshots_and_adjustments.sql:/docker-entrypoint-initdb.d/004-opening-balances.sql:ro
+      - ./database/migrations/V004__phase5c_review_retry_observability.sql:/docker-entrypoint-initdb.d/005-v004-risk-retries-and-review.sql:ro
+      - ./database/migrations/V005__user_identities.sql:/docker-entrypoint-initdb.d/006-v005-user-identities.sql:ro
+      - ./database/migrations/V006__operator_actor_ids.sql:/docker-entrypoint-initdb.d/007-v006-operator-actors.sql:ro
+      - ./database/migrations/V007__operator_risk_recovery.sql:/docker-entrypoint-initdb.d/008-v007-operator-risk-recovery.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 20s
+
+  risk-service:
+    build:
+      context: .
+      dockerfile: risk-service/Dockerfile
+    restart: unless-stopped
+    environment:
+      TXNFLOW_RISK_MEDIUM_THRESHOLD: ${TXNFLOW_RISK_MEDIUM_THRESHOLD:-0.55}
+      TXNFLOW_RISK_HIGH_THRESHOLD: ${TXNFLOW_RISK_HIGH_THRESHOLD:-0.90}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 30s
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    environment:
+      SERVER_PORT: 8080
+      SERVER_ADDRESS: 0.0.0.0
+      MYSQL_HOST: mysql
+      MYSQL_PORT: 3306
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-txnflow}
+      MYSQL_USER: txnflow_app
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in your local environment}
+      TXNFLOW_RISK_URL: http://risk-service:8000
+      TXNFLOW_RISK_CONNECT_TIMEOUT: PT0.5S
+      TXNFLOW_RISK_READ_TIMEOUT: PT2S
+      TXNFLOW_RISK_MEDIUM_THRESHOLD: ${TXNFLOW_RISK_MEDIUM_THRESHOLD:-0.55}
+      TXNFLOW_RISK_HIGH_THRESHOLD: ${TXNFLOW_RISK_HIGH_THRESHOLD:-0.90}
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      risk-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail --silent http://127.0.0.1:8080/api/health | grep -q '\"schema\":\"UP\"'"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 40s
+
+volumes:
+  mysql_data:

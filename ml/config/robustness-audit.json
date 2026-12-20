@@ -1,0 +1,85 @@
+{
+  "seed": 20261016,
+  "challenge_dataset": {
+    "account_count": 800,
+    "transactions_per_account": 32,
+    "suspicious_account_fraction": 0.34,
+    "typical_amount_min_inr": 500,
+    "typical_amount_max_inr": 20000,
+    "normal_amount_log_sigma": 0.95,
+    "normal_interval_hours_min": 8,
+    "normal_interval_hours_max": 72,
+    "normal_new_beneficiary_probability": 0.22,
+    "normal_new_device_probability": 0.04,
+    "normal_failed_attempt_probability": 0.05,
+    "normal_large_amount_spike_probability": 0.10,
+    "scenario_specs": [
+      {
+        "name": "blended_low_signal",
+        "weight": 1,
+        "profile": {
+          "size": 4,
+          "interval_minutes": 25,
+          "amount_multiplier_range": [1.3, 2.0],
+          "beneficiary_mode": "shared_new",
+          "device_mode": "existing",
+          "failure_prefix": 0,
+          "night": false
+        }
+      },
+      {
+        "name": "slow_novelty",
+        "weight": 1,
+        "profile": {
+          "size": 3,
+          "interval_minutes": 180,
+          "amount_multiplier_range": [1.1, 1.7],
+          "beneficiary_mode": "shared_new",
+          "device_mode": "existing",
+          "failure_prefix": 0,
+          "night": false
+        }
+      },
+      {
+        "name": "distributed_retry",
+        "weight": 1,
+        "profile": {
+          "size": 4,
+          "interval_minutes": 90,
+          "amount_multiplier_range": [0.9, 1.5],
+          "beneficiary_mode": "shared_new",
+          "device_mode": "existing",
+          "failure_prefix": 1,
+          "night": false
+        }
+      },
+      {
+        "name": "credential_subtle",
+        "weight": 1,
+        "profile": {
+          "size": 3,
+          "interval_minutes": 60,
+          "amount_multiplier_range": [1.4, 2.0],
+          "beneficiary_mode": "per_event_new",
+          "device_mode": "existing",
+          "failure_prefix": 0,
+          "night": false
+        }
+      }
+    ]
+  },
+  "benign_dataset": {
+    "account_count": 600,
+    "transactions_per_account": 32,
+    "suspicious_account_fraction": 0.0,
+    "typical_amount_min_inr": 100,
+    "typical_amount_max_inr": 15000,
+    "normal_amount_log_sigma": 1.2,
+    "normal_interval_hours_min": 4,
+    "normal_interval_hours_max": 72,
+    "normal_new_beneficiary_probability": 0.40,
+    "normal_new_device_probability": 0.12,
+    "normal_failed_attempt_probability": 0.10,
+    "normal_large_amount_spike_probability": 0.20
+  }
+}

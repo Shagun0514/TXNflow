@@ -1,0 +1,7 @@
+[project]
+name = "txnflow-risk-service"
+version = "0.1.0"
+requires-python = ">=3.14,<3.15"
+
+[tool.unittest]
+test-directory = "tests"

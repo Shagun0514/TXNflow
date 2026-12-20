@@ -1,0 +1,35 @@
+{
+  "seed": 20261015,
+  "dataset": {
+    "account_count": 2400,
+    "transactions_per_account": 48,
+    "suspicious_account_fraction": 0.24,
+    "as_of_utc": "2025-01-01T00:00:00+00:00",
+    "normal_interval_hours_min": 18,
+    "normal_interval_hours_max": 54,
+    "typical_amount_min_inr": 100,
+    "typical_amount_max_inr": 5000,
+    "normal_amount_log_sigma": 0.55,
+    "normal_new_beneficiary_probability": 0.12,
+    "normal_new_device_probability": 0.004,
+    "normal_failed_attempt_probability": 0.012,
+    "normal_large_amount_spike_probability": 0.015
+  },
+  "split": {
+    "train_fraction": 0.60,
+    "validation_fraction": 0.20,
+    "test_fraction": 0.20
+  },
+  "xgboost": {
+    "n_estimators": 140,
+    "max_depth": 4,
+    "learning_rate": 0.06,
+    "subsample": 0.85,
+    "colsample_bytree": 0.85,
+    "reg_lambda": 2.0
+  },
+  "isolation_forest": {
+    "n_estimators": 180,
+    "max_samples": "auto"
+  }
+}
